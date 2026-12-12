@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASINO 777 — QRIS Slot</title>
+  <style>
+    :root {
+      --bg: #0f0708;
+      --panel: #1b0d10;
+      --panel-2: #261216;
+      --gold: #f6c453;
+      --gold-deep: #b8821c;
+      --red: #d62839;
+      --red-glow: rgba(214, 40, 57, 0.45);
+      --green: #22c55e;
+      --text: #fff7e6;
+      --muted: #cbb69a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, #3d1219 0%, var(--bg) 58%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(180deg, #241014 0%, var(--panel) 100%);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 20px 22px 22px;
+      box-shadow:
+        0 0 0 4px rgba(246, 196, 83, 0.12),
+        0 0 36px var(--red-glow),
+        0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid rgba(246, 196, 83, 0.32);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .balance-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .balance-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .balance-value {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #86efac;
+      margin-top: 1px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-wd-top {
+      background: rgba(246, 196, 83, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(246, 196, 83, 0.48);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-wd-top:active { transform: scale(0.97); }
+
+    .secret-admin-slot {
+      width: 14px;
+      height: 28px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: default;
+      opacity: 0;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .title {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-shadow: 0 0 14px rgba(246, 196, 83, 0.55), 0 3px 0 #5b3700;
+      user-select: none;
+    }
+
+    .subtitle {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid rgba(246, 196, 83, 0.28);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .paytable {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    .pay-item {
+      background: rgba(246, 196, 83, 0.08);
+      border: 1px solid rgba(246, 196, 83, 0.3);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-weight: 700;
+    }
+
+    .pay-item span {
+      display: block;
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #0d0506;
+      border: 2px solid var(--gold-deep);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 6px 20px rgba(0, 0, 0, 0.85);
+    }
+
+    .reel {
+      height: 104px;
+      background: linear-gradient(180deg, #fffaf0 0%, #f3e4c3 50%, #e5cfa2 100%);
+      color: #1f0e10;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      font-weight: 900;
+      user-select: none;
+      transition: transform 0.12s ease;
+    }
+
+    .reel.is-seven {
+      color: var(--red);
+      text-shadow: 0 2px 0 rgba(246, 196, 83, 0.7);
+    }
+
+    .reel.spinning {
+      animation: pulseSpin 0.14s infinite alternate;
+      filter: blur(0.6px);
+    }
+
+    @keyframes pulseSpin {
+      from { transform: translateY(-3px) scale(0.98); }
+      to { transform: translateY(3px) scale(1.02); }
+    }
+
+    .status {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+    }
+
+    .status.win {
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .main-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-spin {
+      background: linear-gradient(180deg, #ffd875 0%, var(--gold) 55%, var(--gold-deep) 100%);
+      color: #210f05;
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 20px rgba(246, 196, 83, 0.3);
+    }
+
+    .btn-paid {
+      background: linear-gradient(180deg, #4ade80 0%, var(--green) 100%);
+      color: #052e16;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      border-radius: 9px;
+    }
+
+    .history-box {
+      margin-top: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(246, 196, 83, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .history-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 125px;
+      overflow-y: auto;
+      font-size: 0.78rem;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--panel-2);
+    }
+
+    .pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .pill-pending { background: rgba(246, 196, 83, 0.18); color: var(--gold); }
+    .pill-approved { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .pill-rejected { background: rgba(214, 40, 57, 0.24); color: #fca5a5; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal h2 {
+      font-size: 1.18rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .field {
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid rgba(246, 196, 83, 0.35);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-msg {
+      min-height: 18px;
+      font-size: 0.78rem;
+      color: #fca5a5;
+      margin-bottom: 8px;
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pkg {
+      background: var(--panel-2);
+      border: 1px solid rgba(246, 196, 83, 0.3);
+      border-radius: 10px;
+      padding: 8px 6px;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pkg.active {
+      border-color: var(--gold);
+      background: rgba(246, 196, 83, 0.16);
+      color: var(--gold);
+    }
+
+    .qr-box {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 0 auto 10px;
+      width: 210px;
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .qr-box img {
+      width: 184px;
+      height: 184px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(246, 196, 83, 0.15);
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .checkout-link {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+      text-decoration: underline;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .admin-tab {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid rgba(246, 196, 83, 0.25);
+      border-radius: 9px;
+      padding: 7px 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: rgba(246, 196, 83, 0.18);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .inline-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      align-items: end;
+    }
+
+    .admin-wd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      margin: 6px 0 12px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .admin-wd-card {
+      background: var(--panel-2);
+      border: 1px solid rgba(246, 196, 83, 0.28);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.8rem;
+    }
+
+    .admin-wd-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-weight: 800;
+    }
+
+    .admin-wd-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel-2);
+      border: 1px solid rgba(246, 196, 83, 0.28);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="topbar" aria-label="Saldo Anda">
+      <div class="balance-info">
+        <span class="balance-label">Saldo Anda</span>
+        <span class="balance-value" id="balanceDisplay">Rp 0</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="secret-admin-slot" id="secretAdminBtn" type="button" tabindex="-1" aria-hidden="true"></button>
+        <button class="btn-wd-top" id="openWithdrawBtn" type="button">Penarikan</button>
+      </div>
+    </div>
+
+    <header class="header">
+      <h1 class="title" id="brandTitle">CASINO 777</h1>
+      <p class="subtitle">1x Free Spin pertama, spin berikutnya via QRIS AutoGoPay</p>
+    </header>
+
+    <section class="stats" aria-label="Ringkasan permainan">
+      <div class="stat">
+        <div class="stat-label">Taruhan</div>
+        <div class="stat-value" id="betDisplay">Rp 5.000</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Sisa Spin</div>
+        <div class="stat-value" id="spinDisplay">1 FREE</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Total Menang</div>
+        <div class="stat-value" id="winDisplay">Rp 0</div>
+      </div>
+    </section>
+
+    <section class="paytable" aria-label="Aturan hadiah">
+      <div class="pay-item">777<span>X12</span></div>
+      <div class="pay-item">3 SAMA GAMBARNYA<span>3X</span></div>
+      <div class="pay-item">2 SAMA GAMBARNYA<span>2X</span></div>
+    </section>
+
+    <section class="reels" aria-label="Gulungan slot">
+      <div class="reel is-seven" id="reel0">7</div>
+      <div class="reel is-seven" id="reel1">7</div>
+      <div class="reel is-seven" id="reel2">7</div>
+    </section>
+
+    <div class="status" id="statusText">Kamu punya 1 FREE SPIN gratis. Tekan tombol di bawah!</div>
+
+    <div class="main-actions">
+      <button class="btn btn-spin" id="spinBtn" type="button">FREE SPIN (1)</button>
+    </div>
+
+    <section class="history-box" aria-label="Riwayat penarikan">
+      <div class="history-title">Riwayat Penarikan</div>
+      <div class="history-list" id="userWdHistory"></div>
+    </section>
+  </main>
+
+  <!-- Modal QRIS AutoGoPay -->
+  <div class="modal-backdrop" id="qrisModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Bayar Spin via QRIS</h2>
+      <p class="modal-sub" id="depoModalSub">Otomatis sukses begitu transfer terdeteksi</p>
+
+      <div class="packages" id="packageList"></div>
+
+      <div class="badge" id="modeBadge">AutoGoPay QRIS</div>
+      <div class="qr-box" id="qrBox">Menyiapkan QRIS...</div>
+
+      <div class="meta" id="qrMeta">
+        Order: -<br />
+        Batas waktu: <strong id="countdownText">15:00</strong>
+      </div>
+
+      <a class="checkout-link" id="checkoutLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+        Buka halaman checkout AutoGoPay
+      </a>
+
+      <div class="modal-actions">
+        <button class="btn btn-paid" id="paidBtn" type="button">Sudah bayar</button>
+        <button class="btn btn-cancel" id="cancelBtn" type="button">Batalkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Penarikan Saldo -->
+  <div class="modal-backdrop" id="withdrawModal" role="dialog" aria-modal="true" aria-labelledby="wdModalTitle">
+    <div class="modal">
+      <h2 id="wdModalTitle">Penarikan Saldo</h2>
+      <p class="modal-sub">
+        Saldo tersedia: <strong id="wdAvailableText">Rp 0</strong> · Wajib ACC Admin
+      </p>
+
+      <div class="field">
+        <label for="wdMethod">Metode Tujuan</label>
+        <select id="wdMethod">
+          <option value="DANA">DANA</option>
+          <option value="GOPAY">GoPay</option>
+          <option value="OVO">OVO</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="wdAccount">Nomor E-Wallet</label>
+        <input id="wdAccount" type="tel" placeholder="Contoh: 081234567890" />
+      </div>
+
+      <div class="field">
+        <label for="wdAmount" id="wdAmountLabel">Nominal Penarikan</label>
+        <input id="wdAmount" type="number" min="1000" step="1000" placeholder="10000" />
+      </div>
+
+      <div class="form-msg" id="wdFormMsg"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-paid" id="submitWdBtn" type="button">Ajukan</button>
+        <button class="btn btn-cancel" id="closeWdBtn" type="button">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Login & Panel Admin Tersembunyi -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal">
+      <h2 id="adminModalTitle">Akses Admin</h2>
+
+      <div id="adminLoginView">
+        <p class="modal-sub">Masukkan kredensial admin</p>
+        <div class="field">
+          <label for="adminUser">Username</label>
+          <input id="adminUser" type="text" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="adminPass">Password</label>
+          <input id="adminPass" type="password" autocomplete="off" />
+        </div>
+        <div class="form-msg" id="adminLoginMsg"></div>
+        <div class="modal-actions">
+          <button class="btn btn-paid" id="adminLoginBtn" type="button">Masuk</button>
+          <button class="btn btn-cancel" id="closeAdminLoginBtn" type="button">Tutup</button>
+        </div>
+      </div>
+
+      <div id="adminPanelView" style="display:none;">
+        <p class="modal-sub">Kontrol Free Spin, Deposit QRIS, dan ACC WD</p>
+
+        <div class="admin-tabs">
+          <button class="admin-tab active" type="button" data-admin-tab="wd">ACC WD</button>
+          <button class="admin-tab" type="button" data-admin-tab="spin">Free Spin & Saldo</button>
+          <button class="admin-tab" type="button" data-admin-tab="depo">Atur Depo & WD</button>
+        </div>
+
+        <!-- Tab 1: ACC WD -->
+        <div id="adminTabWd">
+          <div class="admin-wd-list" id="adminWdList"></div>
+        </div>
+
+        <!-- Tab 2: Tambah Free Spin & Atur Saldo -->
+        <div id="adminTabSpin" style="display:none;">
+          <div class="field">
+            <label for="adminAddFreeSpin">Tambah Free Spin ke Pemain</label>
+            <div class="inline-row">
+              <input id="adminAddFreeSpin" type="number" min="1" step="1" value="1" />
+              <button class="btn btn-paid btn-sm" id="adminAddFreeSpinBtn" type="button">+ Free Spin</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="adminSetBalance">Atur Saldo Pemain (IDR)</label>
+            <div class="inline-row">
+              <input id="adminSetBalance" type="number" min="0" step="1000" />
+              <button class="btn btn-spin btn-sm" id="adminSaveBalanceBtn" type="button">Simpan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Atur Depo & WD -->
+        <div id="adminTabDepo" style="display:none;">
+          <div class="toggle-row">
+            <span>Status Deposit QRIS</span>
+            <input id="adminDepoOpen" type="checkbox" style="width:18px;height:18px;" />
+          </div>
+          <div class="toggle-row">
+            <span>Status Penarikan (WD)</span>
+            <input id="adminWdOpen" type="checkbox" style="width:18px;height:18px;" />
+          </div>
+          <div class="field">
+            <label for="adminSpinPrice">Harga per 1 Spin Deposit (IDR)</label>
+            <input id="adminSpinPrice" type="number" min="1000" step="1000" />
+          </div>
+          <div class="field">
+            <label for="adminMinWd">Minimal Penarikan WD (IDR)</label>
+            <input id="adminMinWd" type="number" min="1000" step="1000" />
+          </div>
+          <div class="field">
+            <label for="adminMaxWd">Maksimal Penarikan WD (IDR)</label>
+            <input id="adminMaxWd" type="number" min="1000" step="1000" />
+          </div>
+          <button class="btn btn-spin btn-sm" id="adminSaveConfigBtn" type="button" style="margin-bottom:8px;">
+            Simpan Pengaturan Depo & WD
+          </button>
+        </div>
+
+        <div class="form-msg" id="adminActionMsg" style="color:#86efac;"></div>
+
+        <div class="modal-actions">
+          <button class="btn btn-cancel" id="adminLogoutBtn" type="button">Keluar</button>
+          <button class="btn btn-cancel" id="closeAdminPanelBtn" type="button">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Catatan produksi:
+     * Simpan AUTOGOPAY_API_KEY di Environment Variables Vercel (bukan di file HTML).
+     * Endpoint serverless tersedia di folder /api/autogopay/* pada paket ZIP ini.
+     */
+
+    const API_BASE_URL = "/api/autogopay";
+    const ORDER_STORAGE_KEY = "casino777_active_order_v1";
+    const STATE_STORAGE_KEY = "casino777_wallet_state_v4";
+    const MAX_GENERATE_PER_ORDER = 2;
+    const SYMBOLS = ["7", "🍒", "🍋", "🔔", "💎"];
+
+    // Akses login admin tersembunyi:
+    // ketuk area kosong kiri tombol Penarikan (atau judul CASINO 777) 5x cepat,
+    // tekan Ctrl+Shift+A, atau buka URL dengan ?admin=1
+    const DEMO_ADMIN_USER = "admin";
+    const DEMO_ADMIN_PASS = "777admin";
+
+    function defaultState() {
+      return {
+        balance: 0,
+        freeSpins: 1,
+        paidSpins: 0,
+        totalWin: 0,
+        withdrawals: [],
+        settings: {
+          spinPrice: 5000,
+          minWithdraw: 10000,
+          maxWithdraw: 1000000,
+          depoOpen: true,
+          wdOpen: true
+        }
+      };
+    }
+
+    function loadWalletState() {
+      const base = defaultState();
+      try {
+        const raw = localStorage.getItem(STATE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const s = parsed.settings || {};
+          return {
+            balance: Number(parsed.balance) || 0,
+            freeSpins: typeof parsed.freeSpins === "number" ? parsed.freeSpins : 1,
+            paidSpins: Number(parsed.paidSpins) || 0,
+            totalWin: Number(parsed.totalWin) || 0,
+            withdrawals: Array.isArray(parsed.withdrawals) ? parsed.withdrawals : [],
+            settings: {
+              spinPrice: Math.max(1000, Number(s.spinPrice) || base.settings.spinPrice),
+              minWithdraw: Math.max(1000, Number(s.minWithdraw) || base.settings.minWithdraw),
+              maxWithdraw: Math.max(1000, Number(s.maxWithdraw) || base.settings.maxWithdraw),
+              depoOpen: typeof s.depoOpen === "boolean" ? s.depoOpen : true,
+              wdOpen: typeof s.wdOpen === "boolean" ? s.wdOpen : true
+            }
+          };
+        }
+      } catch {}
+      return base;
+    }
+
+    const wallet = loadWalletState();
+    let isSpinning = false;
+    let isAdminLoggedIn = false;
+    let selectedPkg = { spins: 1, amount: wallet.settings.spinPrice };
+    let activeOrder = loadOrder();
+    let pollTimer = null;
+    let countdownTimer = null;
+    let pollStartedAt = 0;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    const reels = [
+      document.getElementById("reel0"),
+      document.getElementById("reel1"),
+      document.getElementById("reel2")
+    ];
+    const balanceDisplay = document.getElementById("balanceDisplay");
+    const betDisplay = document.getElementById("betDisplay");
+    const spinDisplay = document.getElementById("spinDisplay");
+    const winDisplay = document.getElementById("winDisplay");
+    const statusText = document.getElementById("statusText");
+    const spinBtn = document.getElementById("spinBtn");
+    const userWdHistory = document.getElementById("userWdHistory");
+
+    const qrisModal = document.getElementById("qrisModal");
+    const packageList = document.getElementById("packageList");
+    const qrBox = document.getElementById("qrBox");
+    const qrMeta = document.getElementById("qrMeta");
+    const modeBadge = document.getElementById("modeBadge");
+    const checkoutLink = document.getElementById("checkoutLink");
+    const paidBtn = document.getElementById("paidBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+
+    const withdrawModal = document.getElementById("withdrawModal");
+    const wdAvailableText = document.getElementById("wdAvailableText");
+    const wdMethod = document.getElementById("wdMethod");
+    const wdAccount = document.getElementById("wdAccount");
+    const wdAmount = document.getElementById("wdAmount");
+    const wdAmountLabel = document.getElementById("wdAmountLabel");
+    const wdFormMsg = document.getElementById("wdFormMsg");
+
+    const adminModal = document.getElementById("adminModal");
+    const adminLoginView = document.getElementById("adminLoginView");
+    const adminPanelView = document.getElementById("adminPanelView");
+    const adminUser = document.getElementById("adminUser");
+    const adminPass = document.getElementById("adminPass");
+    const adminLoginMsg = document.getElementById("adminLoginMsg");
+    const adminActionMsg = document.getElementById("adminActionMsg");
+    const adminWdList = document.getElementById("adminWdList");
+    const adminAddFreeSpin = document.getElementById("adminAddFreeSpin");
+    const adminSetBalance = document.getElementById("adminSetBalance");
+    const adminDepoOpen = document.getElementById("adminDepoOpen");
+    const adminWdOpen = document.getElementById("adminWdOpen");
+    const adminSpinPrice = document.getElementById("adminSpinPrice");
+    const adminMinWd = document.getElementById("adminMinWd");
+    const adminMaxWd = document.getElementById("adminMaxWd");
+
+    function saveWalletState() {
+      try {
+        localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(wallet));
+      } catch {}
+    }
+
+    function formatRupiah(num) {
+      return "Rp " + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function loadOrder() {
+      try {
+        const raw = localStorage.getItem(ORDER_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveOrder(order) {
+      activeOrder = order;
+      try {
+        if (order) localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(order));
+        else localStorage.removeItem(ORDER_STORAGE_KEY);
+      } catch {}
+    }
+
+    function renderPackages() {
+      const unit = wallet.settings.spinPrice;
+      const counts = [1, 3, 5];
+      if (!counts.includes(selectedPkg.spins)) selectedPkg.spins = 1;
+      selectedPkg.amount = selectedPkg.spins * unit;
+      packageList.innerHTML = counts
+        .map((c) => {
+          const amt = c * unit;
+          const active = c === selectedPkg.spins ? "active" : "";
+          return `<button class="pkg ${active}" type="button" data-spins="${c}" data-amount="${amt}">${c} Spin<br>${formatRupiah(amt)}</button>`;
+        })
+        .join("");
+    }
+
+    function renderWithdrawHistory() {
+      if (!wallet.withdrawals.length) {
+        userWdHistory.innerHTML = `<div style="color:var(--muted);font-size:0.75rem;">Belum ada pengajuan penarikan.</div>`;
+        return;
+      }
+      userWdHistory.innerHTML = wallet.withdrawals
+        .slice(0, 10)
+        .map((w) => {
+          const pillCls =
+            w.status === "approved"
+              ? "pill-approved"
+              : w.status === "rejected"
+              ? "pill-rejected"
+              : "pill-pending";
+          const label =
+            w.status === "approved"
+              ? "ACC ADMIN"
+              : w.status === "rejected"
+              ? "DITOLAK"
+              : "MENUNGGU ACC";
+          return `
+            <div class="history-item">
+              <div>
+                <strong>${formatRupiah(w.amount)}</strong><br />
+                <span style="color:var(--muted);font-size:0.7rem;">${w.method} · ${w.account}</span>
+              </div>
+              <span class="pill ${pillCls}">${label}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function updateHud() {
+      const totalSpins = wallet.freeSpins + wallet.paidSpins;
+      balanceDisplay.textContent = formatRupiah(wallet.balance);
+      betDisplay.textContent = formatRupiah(wallet.settings.spinPrice);
+      wdAvailableText.textContent = formatRupiah(wallet.balance);
+      wdAmountLabel.textContent = `Nominal Penarikan (${formatRupiah(wallet.settings.minWithdraw)} – ${formatRupiah(wallet.settings.maxWithdraw)})`;
+
+      if (wallet.freeSpins > 0) {
+        spinDisplay.textContent = `${wallet.freeSpins} FREE`;
+        spinBtn.textContent = `FREE SPIN (${wallet.freeSpins})`;
+      } else if (wallet.paidSpins > 0) {
+        spinDisplay.textContent = `${wallet.paidSpins} SPIN`;
+        spinBtn.textContent = `SPIN SEKARANG (${wallet.paidSpins})`;
+      } else {
+        spinDisplay.textContent = "0 SPIN";
+        spinBtn.textContent = wallet.settings.depoOpen ? "BELI SPIN VIA QRIS" : "DEPOSIT DITUTUP ADMIN";
+      }
+
+      winDisplay.textContent = formatRupiah(wallet.totalWin);
+      spinBtn.disabled = isSpinning && totalSpins > 0;
+      renderPackages();
+      renderWithdrawHistory();
+      saveWalletState();
+    }
+
+    function setReelSymbol(el, sym) {
+      el.textContent = sym;
+      el.classList.toggle("is-seven", sym === "7");
+    }
+
+    function evaluateSpin(result) {
+      const [a, b, c] = result;
+      if (a === "7" && b === "7" && c === "7") {
+        return { mult: 12, label: "JACKPOT 777! Hadiah X12" };
+      }
+      if (a === b && b === c) {
+        return { mult: 3, label: `3 SAMA GAMBARNYA (${a})! Hadiah 3X` };
+      }
+      if (a === b || b === c || a === c) {
+        return { mult: 2, label: "2 SAMA GAMBARNYA! Hadiah 2X" };
+      }
+      return { mult: 0, label: "Belum cocok. Coba putaran berikutnya!" };
+    }
+
+    function spinOnce() {
+      if (isSpinning) return;
+      if (wallet.freeSpins <= 0 && wallet.paidSpins <= 0) {
+        openPaymentModal();
+        return;
+      }
+
+      if (wallet.freeSpins > 0) wallet.freeSpins -= 1;
+      else wallet.paidSpins -= 1;
+
+      const betBase = wallet.settings.spinPrice;
+      isSpinning = true;
+      statusText.classList.remove("win");
+      statusText.textContent = "Memutar gulungan...";
+      updateHud();
+
+      const finalSymbols = [0, 1, 2].map(() => SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]);
+      const intervals = reels.map((el) => {
+        el.classList.add("spinning");
+        return setInterval(() => {
+          setReelSymbol(el, SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]);
+        }, 70);
+      });
+
+      [700, 1100, 1500].forEach((delay, idx) => {
+        setTimeout(() => {
+          clearInterval(intervals[idx]);
+          reels[idx].classList.remove("spinning");
+          setReelSymbol(reels[idx], finalSymbols[idx]);
+
+          if (idx === 2) {
+            isSpinning = false;
+            const outcome = evaluateSpin(finalSymbols);
+            if (outcome.mult > 0) {
+              const prize = betBase * outcome.mult;
+              wallet.totalWin += prize;
+              wallet.balance += prize;
+              statusText.classList.add("win");
+              statusText.textContent = `${outcome.label} (+${formatRupiah(prize)} masuk ke Saldo Anda)`;
+            } else {
+              statusText.textContent = outcome.label;
+            }
+            updateHud();
+          }
+        }, delay);
+      });
+    }
+
+    function makeFallbackQrSvg(seedText) {
+      let cells = "";
+      let hash = 2166136261;
+      for (let i = 0; i < seedText.length; i++) {
+        hash ^= seedText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const size = 21;
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const inFinder =
+            (x < 7 && y < 7) ||
+            (x >= size - 7 && y < 7) ||
+            (x < 7 && y >= size - 7);
+          const bit = inFinder
+            ? ((x % 6 === 0 || y % 6 === 0 || (x % 6 >= 2 && x % 6 <= 4 && y % 6 >= 2 && y % 6 <= 4)) ? 1 : 0)
+            : ((Math.imul(hash ^ (x * 31 + y * 17), 2654435761) >>> 28) & 1);
+          if (bit) {
+            cells += `<rect x="${x * 8 + 8}" y="${y * 8 + 8}" width="8" height="8" fill="#111827"/>`;
+          }
+        }
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 184" width="184" height="184"><rect width="184" height="184" fill="#fff"/>${cells}</svg>`;
+    }
+
+    function parseExpiryMs(expiryTime) {
+      if (!expiryTime) return Date.now() + 15 * 60 * 1000;
+      const iso = String(expiryTime).replace(" ", "T");
+      const parsed = Date.parse(iso);
+      return Number.isNaN(parsed) ? Date.now() + 15 * 60 * 1000 : parsed;
+    }
+
+    function stopTimers() {
+      if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+    }
+
+    function startCountdown(expiresAt) {
+      if (countdownTimer) clearInterval(countdownTimer);
+      const tick = () => {
+        const remain = Math.max(0, expiresAt - Date.now());
+        const m = String(Math.floor(remain / 60000)).padStart(2, "0");
+        const s = String(Math.floor((remain % 60000) / 1000)).padStart(2, "0");
+        const el = document.getElementById("countdownText");
+        if (el) el.textContent = `${m}:${s}`;
+        if (remain <= 0) {
+          stopTimers();
+          if (activeOrder) {
+            activeOrder.status = "expire";
+            saveOrder(activeOrder);
+          }
+          qrBox.textContent = "QRIS kedaluwarsa. Pilih paket untuk buat baru.";
+        }
+      };
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
+
+    function renderOrder(order) {
+      modeBadge.textContent = order.simulated ? "Mode Simulasi Lokal (Proxy Belum Aktif)" : "AutoGoPay QRIS";
+      if (order.qr_url && !order.simulated) {
+        qrBox.innerHTML = `<img src="${order.qr_url}" alt="QRIS Pembayaran" />`;
+      } else {
+        qrBox.innerHTML = makeFallbackQrSvg(order.order_id || order.transaction_id);
+      }
+      qrMeta.innerHTML = `Order: <strong>${order.order_id}</strong> (${formatRupiah(order.amount)})<br />Batas waktu: <strong id="countdownText">15:00</strong>`;
+      if (order.checkout_url && !order.simulated) {
+        checkoutLink.href = order.checkout_url;
+        checkoutLink.style.display = "inline-block";
+      } else {
+        checkoutLink.style.display = "none";
+      }
+      startCountdown(order.expiresAt);
+    }
+
+    function completePayment(order) {
+      stopTimers();
+      wallet.paidSpins += order.spins;
+      saveOrder(null);
+      qrisModal.classList.remove("open");
+      statusText.classList.add("win");
+      statusText.textContent = `Pembayaran sukses! +${order.spins} spin siap dimainkan.`;
+      updateHud();
+    }
+
+    function nextPollIntervalMs() {
+      const elapsed = (Date.now() - pollStartedAt) / 1000;
+      if (elapsed <= 120) return 3000;
+      if (elapsed <= 300) return 5000;
+      return 10000;
+    }
+
+    async function checkOrderStatus(manual = false) {
+      if (!activeOrder) return;
+      if (manual) paidBtn.disabled = true;
+
+      try {
+        if (activeOrder.simulated) {
+          if (manual) completePayment(activeOrder);
+          return;
+        }
+        const res = await fetch(`${API_BASE_URL}/qris/status`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ transaction_id: activeOrder.transaction_id })
+        });
+        const json = await res.json();
+        const st = String(
+          json?.data?.transaction_status ||
+          json?.data?.status ||
+          ""
+        ).toLowerCase();
+
+        if (st === "settlement" || st === "paid" || st === "success") {
+          completePayment(activeOrder);
+          return;
+        }
+        if (st === "expire" || st === "cancel") {
+          stopTimers();
+          activeOrder.status = st;
+          saveOrder(activeOrder);
+          qrBox.textContent = st === "expire" ? "QRIS sudah kedaluwarsa." : "Transaksi dibatalkan.";
+          return;
+        }
+        if (manual) {
+          statusText.textContent = "Pembayaran masih pending. Begitu masuk, spin otomatis bertambah.";
+        }
+      } catch {
+        if (manual && activeOrder?.simulated) completePayment(activeOrder);
+      } finally {
+        if (manual) setTimeout(() => { paidBtn.disabled = false; }, 1200);
+      }
+    }
+
+    function schedulePolling() {
+      if (pollTimer) clearTimeout(pollTimer);
+      if (!activeOrder || activeOrder.simulated) return;
+      if (Date.now() - pollStartedAt >= 15 * 60 * 1000) return;
+
+      pollTimer = setTimeout(async () => {
+        await checkOrderStatus(false);
+        if (activeOrder && activeOrder.status === "pending") {
+          schedulePolling();
+        }
+      }, nextPollIntervalMs());
+    }
+
+    async function ensureQrisOrder(pkg) {
+      const now = Date.now();
+      if (
+        activeOrder &&
+        activeOrder.status === "pending" &&
+        activeOrder.expiresAt > now &&
+        activeOrder.amount === pkg.amount
+      ) {
+        renderOrder(activeOrder);
+        pollStartedAt = now;
+        schedulePolling();
+        return;
+      }
+
+      const prevCount =
+        activeOrder && activeOrder.status === "pending" && activeOrder.expiresAt > now
+          ? activeOrder.generateCount || 1
+          : 0;
+
+      if (prevCount >= MAX_GENERATE_PER_ORDER) {
+        renderOrder(activeOrder);
+        return;
+      }
+
+      qrBox.textContent = "Membuat QRIS...";
+      try {
+        const res = await fetch(`${API_BASE_URL}/qris/generate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ amount: pkg.amount })
+        });
+        if (!res.ok) throw new Error("Proxy HTTP " + res.status);
+        const json = await res.json();
+        if (!json?.success || !json?.data?.transaction_id) {
+          throw new Error(json?.message || "Invalid response");
+        }
+        const d = json.data;
+        const order = {
+          transaction_id: d.transaction_id,
+          order_id: d.order_id || d.transaction_id,
+          amount: d.amount || pkg.amount,
+          spins: pkg.spins,
+          qr_url: d.qr_url || "",
+          qr_string: d.qr_string || "",
+          checkout_url: d.checkout_url || "",
+          status: "pending",
+          simulated: false,
+          generateCount: prevCount + 1,
+          expiresAt: parseExpiryMs(d.expiry_time)
+        };
+        saveOrder(order);
+        renderOrder(order);
+        pollStartedAt = Date.now();
+        schedulePolling();
+      } catch {
+        const id = "DEMO-" + Date.now();
+        const order = {
+          transaction_id: id,
+          order_id: id,
+          amount: pkg.amount,
+          spins: pkg.spins,
+          qr_url: "",
+          qr_string: "",
+          checkout_url: "",
+          status: "pending",
+          simulated: true,
+          generateCount: prevCount + 1,
+          expiresAt: Date.now() + 15 * 60 * 1000
+        };
+        saveOrder(order);
+        renderOrder(order);
+      }
+    }
+
+    function openPaymentModal() {
+      if (!wallet.settings.depoOpen) {
+        statusText.classList.remove("win");
+        statusText.textContent = "Deposit QRIS sedang ditutup sementara oleh admin.";
+        return;
+      }
+      renderPackages();
+      qrisModal.classList.add("open");
+      ensureQrisOrder(selectedPkg);
+    }
+
+    async function cancelActiveOrder() {
+      stopTimers();
+      if (activeOrder && !activeOrder.simulated && activeOrder.transaction_id) {
+        try {
+          await fetch(`${API_BASE_URL}/qris/cancel`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ transaction_id: activeOrder.transaction_id })
+          });
+        } catch {}
+      }
+      saveOrder(null);
+      qrisModal.classList.remove("open");
+      statusText.classList.remove("win");
+      statusText.textContent = "Pembayaran QRIS dibatalkan.";
+    }
+
+    function openWithdrawModal() {
+      wdFormMsg.textContent = "";
+      wdAvailableText.textContent = formatRupiah(wallet.balance);
+      wdAmount.min = String(wallet.settings.minWithdraw);
+      wdAmount.max = String(wallet.settings.maxWithdraw);
+      wdAmount.placeholder = String(wallet.settings.minWithdraw);
+      if (!wallet.settings.wdOpen) {
+        wdFormMsg.textContent = "Penarikan sedang ditutup sementara oleh admin.";
+      }
+      withdrawModal.classList.add("open");
+    }
+
+    function submitWithdrawal() {
+      if (!wallet.settings.wdOpen) {
+        wdFormMsg.textContent = "Penarikan sedang ditutup sementara oleh admin.";
+        return;
+      }
+      const method = wdMethod.value;
+      const account = wdAccount.value.trim();
+      const amount = Math.floor(Number(wdAmount.value));
+
+      if (!account || account.length < 8) {
+        wdFormMsg.textContent = "Masukkan nomor e-wallet yang valid.";
+        return;
+      }
+      if (!Number.isFinite(amount) || amount < wallet.settings.minWithdraw) {
+        wdFormMsg.textContent = `Minimal penarikan ${formatRupiah(wallet.settings.minWithdraw)}.`;
+        return;
+      }
+      if (amount > wallet.settings.maxWithdraw) {
+        wdFormMsg.textContent = `Maksimal penarikan ${formatRupiah(wallet.settings.maxWithdraw)}.`;
+        return;
+      }
+      if (amount > wallet.balance) {
+        wdFormMsg.textContent = "Saldo Anda tidak mencukupi.";
+        return;
+      }
+
+      // Potong saldo langsung saat menunggu ACC admin agar tidak terjadi double withdraw
+      wallet.balance -= amount;
+      wallet.withdrawals.unshift({
+        id: "WD-" + Date.now().toString().slice(-6),
+        method,
+        account,
+        amount,
+        status: "pending",
+        createdAt: new Date().toLocaleString("id-ID")
+      });
+
+      wdAccount.value = "";
+      wdAmount.value = "";
+      wdFormMsg.textContent = "";
+      withdrawModal.classList.remove("open");
+      statusText.classList.remove("win");
+      statusText.textContent = `Penarikan ${formatRupiah(amount)} ke ${method} menunggu ACC admin.`;
+      updateHud();
+    }
+
+    function setAdminTab(tabName) {
+      document.querySelectorAll(".admin-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.adminTab === tabName);
+      });
+      document.getElementById("adminTabWd").style.display = tabName === "wd" ? "block" : "none";
+      document.getElementById("adminTabSpin").style.display = tabName === "spin" ? "block" : "none";
+      document.getElementById("adminTabDepo").style.display = tabName === "depo" ? "block" : "none";
+      adminActionMsg.textContent = "";
+    }
+
+    function openAdminModal() {
+      adminLoginMsg.textContent = "";
+      adminActionMsg.textContent = "";
+      if (isAdminLoggedIn) {
+        adminLoginView.style.display = "none";
+        adminPanelView.style.display = "block";
+        renderAdminPanel();
+      } else {
+        adminLoginView.style.display = "block";
+        adminPanelView.style.display = "none";
+      }
+      adminModal.classList.add("open");
+    }
+
+    function registerSecretTap() {
+      secretTapCount += 1;
+      if (secretTapTimer) clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openAdminModal();
+        return;
+      }
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1600);
+    }
+
+    function renderAdminPanel() {
+      adminSetBalance.value = wallet.balance;
+      adminDepoOpen.checked = wallet.settings.depoOpen;
+      adminWdOpen.checked = wallet.settings.wdOpen;
+      adminSpinPrice.value = wallet.settings.spinPrice;
+      adminMinWd.value = wallet.settings.minWithdraw;
+      adminMaxWd.value = wallet.settings.maxWithdraw;
+
+      if (!wallet.withdrawals.length) {
+        adminWdList.innerHTML = `<div style="color:var(--muted);font-size:0.78rem;text-align:center;">Belum ada permintaan penarikan.</div>`;
+        return;
+      }
+      adminWdList.innerHTML = wallet.withdrawals
+        .map((w) => {
+          const actionRow =
+            w.status === "pending"
+              ? `
+                <div class="admin-wd-btns">
+                  <button class="btn btn-paid btn-sm" type="button" data-wd-action="approved" data-wd-id="${w.id}">ACC WD</button>
+                  <button class="btn btn-cancel btn-sm" type="button" data-wd-action="rejected" data-wd-id="${w.id}">Tolak & Refund</button>
+                </div>
+              `
+              : "";
+          return `
+            <div class="admin-wd-card">
+              <div class="admin-wd-head">
+                <span>${w.id} · ${formatRupiah(w.amount)}</span>
+                <span class="pill pill-${w.status}">${w.status}</span>
+              </div>
+              <div style="color:var(--muted);">${w.method} — ${w.account}</div>
+              ${actionRow}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    packageList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pkg");
+      if (!btn) return;
+      document.querySelectorAll(".pkg").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      selectedPkg = {
+        spins: Number(btn.dataset.spins),
+        amount: Number(btn.dataset.amount)
+      };
+      ensureQrisOrder(selectedPkg);
+    });
+
+    spinBtn.addEventListener("click", spinOnce);
+    paidBtn.addEventListener("click", () => checkOrderStatus(true));
+    cancelBtn.addEventListener("click", cancelActiveOrder);
+
+    document.getElementById("openWithdrawBtn").addEventListener("click", openWithdrawModal);
+    document.getElementById("submitWdBtn").addEventListener("click", submitWithdrawal);
+    document.getElementById("closeWdBtn").addEventListener("click", () => withdrawModal.classList.remove("open"));
+
+    document.getElementById("secretAdminBtn").addEventListener("click", registerSecretTap);
+    document.getElementById("brandTitle").addEventListener("click", registerSecretTap);
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        openAdminModal();
+      }
+    });
+
+    document.querySelectorAll(".admin-tab").forEach((btn) => {
+      btn.addEventListener("click", () => setAdminTab(btn.dataset.adminTab));
+    });
+
+    document.getElementById("adminLoginBtn").addEventListener("click", () => {
+      const u = adminUser.value.trim();
+      const p = adminPass.value;
+      if (u === DEMO_ADMIN_USER && p === DEMO_ADMIN_PASS) {
+        isAdminLoggedIn = true;
+        adminUser.value = "";
+        adminPass.value = "";
+        openAdminModal();
+      } else {
+        adminLoginMsg.textContent = "Username atau password salah.";
+      }
+    });
+
+    document.getElementById("closeAdminLoginBtn").addEventListener("click", () => adminModal.classList.remove("open"));
+    document.getElementById("closeAdminPanelBtn").addEventListener("click", () => adminModal.classList.remove("open"));
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+      isAdminLoggedIn = false;
+      adminModal.classList.remove("open");
+    });
+
+    document.getElementById("adminAddFreeSpinBtn").addEventListener("click", () => {
+      const add = Math.max(1, Math.floor(Number(adminAddFreeSpin.value) || 0));
+      wallet.freeSpins += add;
+      adminActionMsg.textContent = `+${add} Free Spin ditambahkan (total: ${wallet.freeSpins}).`;
+      updateHud();
+    });
+
+    document.getElementById("adminSaveBalanceBtn").addEventListener("click", () => {
+      const nextVal = Math.max(0, Math.floor(Number(adminSetBalance.value) || 0));
+      wallet.balance = nextVal;
+      adminActionMsg.textContent = `Saldo diatur ke ${formatRupiah(nextVal)}.`;
+      updateHud();
+      renderAdminPanel();
+    });
+
+    document.getElementById("adminSaveConfigBtn").addEventListener("click", () => {
+      const spinPrice = Math.max(1000, Math.floor(Number(adminSpinPrice.value) || 5000));
+      const minWd = Math.max(1000, Math.floor(Number(adminMinWd.value) || 10000));
+      const maxWd = Math.max(minWd, Math.floor(Number(adminMaxWd.value) || minWd));
+      wallet.settings.depoOpen = adminDepoOpen.checked;
+      wallet.settings.wdOpen = adminWdOpen.checked;
+      wallet.settings.spinPrice = spinPrice;
+      wallet.settings.minWithdraw = minWd;
+      wallet.settings.maxWithdraw = maxWd;
+      saveOrder(null);
+      adminActionMsg.textContent = "Pengaturan Depo & WD disimpan.";
+      updateHud();
+      renderAdminPanel();
+    });
+
+    adminWdList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-wd-action]");
+      if (!btn) return;
+      const id = btn.dataset.wdId;
+      const action = btn.dataset.wdAction;
+      const item = wallet.withdrawals.find((w) => w.id === id);
+      if (!item || item.status !== "pending") return;
+
+      item.status = action;
+      if (action === "rejected") {
+        wallet.balance += item.amount;
+        adminActionMsg.textContent = `${item.id} ditolak & saldo ${formatRupiah(item.amount)} dikembalikan.`;
+      } else {
+        adminActionMsg.textContent = `${item.id} (${formatRupiah(item.amount)}) telah di-ACC.`;
+      }
+      updateHud();
+      renderAdminPanel();
+    });
+
+    if (new URLSearchParams(window.location.search).get("admin") === "1") {
+      openAdminModal();
+    }
+
+    updateHud();
+  </script>
+</body>
+</html>
